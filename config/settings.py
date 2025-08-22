@@ -54,10 +54,11 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],  # أضفنا templates هنا
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -102,12 +103,13 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+# لغة الموقع الافتراضية (العربية)
+LANGUAGE_CODE = "ar"
 
-TIME_ZONE = 'UTC'
+# المنطقة الزمنية (القاهرة)
+TIME_ZONE = "Africa/Cairo"
 
 USE_I18N = True
-
 USE_TZ = True
 
 
@@ -120,3 +122,12 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ملفات static (CSS, JS, Images)
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"   # لتجهيز الملفات عند النشر
+
+# ملفات الميديا (صور، مرفقات)
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
